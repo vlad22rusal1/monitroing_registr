@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #1b2a4a;
+  }
+  .slide {
+    width: 1600px;
+    margin: 0 auto;
+    padding: 24px 32px 32px;
+    background: #fff;
+  }
+  .title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1b2a4a;
+    margin: 0 0 12px;
+  }
+  .summary {
+    text-align: center;
+    color: #c00000;
+    font-size: 24.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 auto 20px;
+    max-width: 1600px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .left-col { min-width: 0; }
+
+  .card-header {
+    border: 3px solid #1b2a4a;
+    border-radius: 14px;
+    padding: 10px 0;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+  }
+  .card-header .h-left {
+    font-size: 27px;
+    font-weight: 700;
+    color: #1b2a4a;
+    text-align: center;
+    hyphens: none;
+  }
+  .card-header .h-right {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1b2a4a;
+    hyphens: none;
+  }
+  .card-header .h-right .green { color: #1a9b3c; }
+  .card-header .divider {
+    width: 2px;
+    align-self: stretch;
+    background: #dfe3ec;
+    border-radius: 1px;
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .tile {
+    border: 2px solid #9aa5b8;
+    border-radius: 18px;
+    padding: 10px 5px;
+    text-align: center;
+    background: #fff;
+  }
+  .tile .num {
+    font-size: 25px;
+    font-weight: 700;
+    color: #c00000;
+    line-height: 1.1;
+  }
+  .tile .num .pct {
+    color: #1b2a4a;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .tile .lbl {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1b2a4a;
+    line-height: 1.25;
+    hyphens: none;
+    overflow-wrap: normal;
+  }
+
+  .nowrap { white-space: nowrap; }
+
+  .regions {
+    border: 2px solid #9aa5b8;
+    border-radius: 18px;
+    padding: 10px 5px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .regions .region-item {
+    text-align: center;
+    padding: 4px 1px;
+  }
+  .regions .region-item + .region-item {
+    border-left: 2px solid #dfe3ec;
+  }
+  .regions .num {
+    font-size: 25px;
+    font-weight: 700;
+    color: #c00000;
+    line-height: 1;
+  }
+  .regions .num .pct {
+    color: #1b2a4a;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .regions .lbl {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1b2a4a;
+    line-height: 1.25;
+    hyphens: none;
+  }
+
+  .reserve {
+    border: 2px solid #9aa5b8;
+    border-radius: 18px;
+    padding: 10px 5px;
+    text-align: center;
+    background: #fff;
+  }
+  .reserve .num {
+    font-size: 25px;
+    font-weight: 700;
+    color: #c00000;
+    line-height: 1;
+  }
+  .reserve .pct {
+    color: #1b2a4a;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  .reserve .lbl {
+    margin-top: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1b2a4a;
+    line-height: 1.25;
+  }
+
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .bottom-box {
+    width: 100%;
+    border: 2px solid #9aa5b8;
+    border-radius: 18px;
+    padding: 3px 6px;
+    text-align: center;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .bottom-box .line {
+    font-size: 24px;
+    font-weight: 500;
+    color: #1b2a4a;
+  }
+  .bottom-box .line .num {
+    font-size: 25px;
+    color: #c00000;
+    font-weight: 700;
+  }
+  .bottom-box .line .pct {
+    font-size: 25px;
+    color: #1b2a4a;
+    font-weight: 700;
+  }
+  .bottom-box .age-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .cert {
+    border: 2px solid #9aa5b8;
+    border-radius: 18px;
+    padding: 0 3.5px;
+    background: #fff;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    height: 100%;
+    min-height: 100%;
+  }
+  .cert img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ===== Отдельный блок «Глубина очереди (лист ожидания)» ===== */
+  .queue-section {
+    margin-top: 24px;
+  }
+  .queue-title {
+    text-align: center;
+    color: #c00000;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+  .queue-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .queue-table th,
+  .queue-table td {
+    border: 1px solid #b8c2d0;
+    padding: 8px 6px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
+
+  /* Верхние заголовки — всё жирное */
+  .queue-table thead tr.q-head th {
+    background: #8fbcc8;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    border-top: 3px solid #1b2a4a;
+    border-bottom: 3px solid #1b2a4a;
+  }
+  .queue-table thead tr.q-head th .name {
+    display: inline;
+  }
+  .queue-table thead tr.q-head th .count {
+    display: inline;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .queue-table thead tr.q-head th .count-newline {
+    display: block;
+    margin-top: 2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Подзаголовки: Алтайский край / другие субъекты — НЕ жирные */
+  .queue-table tbody tr.q-sub th:not(.single) {
+    background: #e9edf2;
+    color: #1b2a4a;
+    font-size: 21px;
+    font-weight: 400;
+    border-bottom: 2px solid #1b2a4a;
+  }
+  .queue-table tbody tr.q-sub th:not(.single) .name {
+    display: block;
+    font-weight: 400;
+  }
+  .queue-table tbody tr.q-sub th:not(.single) .count {
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  /* Значения дат — всё жирное */
+  .queue-table tbody tr.q-val td {
+    background: #ffffff;
+    color: #1b2a4a;
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 3px solid #1b2a4a;
+  }
+  .queue-table tbody tr.q-val td .date {
+    display: block;
+    font-weight: 700;
+  }
+  .queue-table tbody tr.q-val td .term {
+    display: block;
+    margin-top: 2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Колонки-одиночки (пластика, детская ортопедия, позвоночник) — жирные, две строки */
+  .queue-table td.single {
+    background: #e9edf2 !important;
+    color: #1b2a4a !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    vertical-align: middle;
+  }
+  .queue-table td.single .date {
+    display: block !important;
+    font-weight: 700 !important;
+  }
+  .queue-table td.single .term {
+    display: block !important;
+    margin-top: 2px;
+    font-weight: 700 !important;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="title">Мониторинг Регистра ФЦТОЭ (на {{ report_date }})</div>
+
+  <div class="summary">
+    За 14-летний период (2012–{{ year }}) в ФГБУ «ФЦТОЭ» пролечено {{ total_all }} пациентов,
+    из них жителей Алтайского края – {{ altai }} ({{ altai_pct }}%),
+    других регионов ({{ other_regions_count }} субъектов РФ) – {{ others }} ({{ others_pct }}%)
+  </div>
+
+  <div class="layout">
+    <div class="left-col">
+      <div class="card-header">
+        <div class="h-left">Регистр пациентов ФГБУ «ФЦТОЭ»</div>
+        <div class="divider"></div>
+        <div class="h-right">
+          информация по состоянию <span class="green">на {{ report_date }}</span>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile">
+          <div class="num">{{ total_reg }}</div>
+          <div class="lbl">
+            всего пациентов в Регистре
+            <span class="nowrap">(за 14‑летний период 2012–{{ year }} гг.)</span>
+          </div>
+        </div>
+        <div class="tile">
+          <div class="num">{{ waiting_op }}</div>
+          <div class="lbl">пациентов в Регистре, ожидающих операцию</div>
+        </div>
+        <div class="tile">
+          <div class="num">{{ waiting_vmp }} <span class="pct">({{ waiting_vmp_pct }}%)</span></div>
+          <div class="lbl">пациентов в Регистре, ожидающих ВМП</div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="regions">
+          <div class="region-item">
+            <div class="num">{{ altai_reg }} <span class="pct">({{ altai_reg_pct }}%)</span></div>
+            <div class="lbl">жители Алтайского края</div>
+          </div>
+          <div class="region-item">
+            <div class="num">{{ others_reg }} <span class="pct">({{ others_reg_pct }}%)</span></div>
+            <div class="lbl">другие субъекты РФ</div>
+          </div>
+        </div>
+
+        <div class="reserve">
+          <div class="num">{{ reserve }} <span class="pct">({{ reserve_pct }}%)</span></div>
+          <div class="lbl">Оперативный резерв</div>
+        </div>
+      </div>
+
+      <div class="bottom-box">
+        <div class="line">
+          <span class="num">{{ womens }}</span> женщин (<span class="pct">{{ womens_pct }}%</span>),
+          <span class="num">{{ mans }}</span> мужчин (<span class="pct">{{ mans_pct }}%</span>)
+        </div>
+        <div class="age-row">
+          <div class="line">
+            <span class="num">{{ over65 }}</span> старше 65 лет (<span class="pct">{{ over65_pct }}%</span>)
+          </div>
+          <div class="line">
+            <span class="num">{{ over75 }}</span> старше 75 лет (<span class="pct">{{ over75_pct }}%</span>)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert">
+      <img src="{{ cert_image }}" alt="Свидетельство о государственной регистрации базы данных">
+    </div>
+  </div>
+
+  <div class="queue-section">
+    <div class="queue-title">Глубина очереди (лист ожидания)</div>
+    <table class="queue-table">
+      <colgroup>
+        <col style="width: 15%;">
+        <col style="width: 15%;">
+        <col style="width: 15%;">
+        <col style="width: 15%;">
+        <col style="width: 13.3%;">
+        <col style="width: 13.3%;">
+        <col style="width: 13.4%;">
+      </colgroup>
+      <thead>
+        <tr class="q-head">
+          <th colspan="2">
+            <span class="name">эндопротезирование коленного сустава</span>
+            <span class="count">(10 139)</span>
+          </th>
+          <th colspan="2">
+            <span class="name">эндопротезирование<br>тазобедренного сустава</span>
+            <span class="count">(2 463)</span>
+          </th>
+          <th>
+            <span class="name">пластика суставов</span>
+            <span class="count-newline">(729)</span>
+          </th>
+          <th>
+            <span class="name">детская ортопедия</span>
+            <span class="count-newline">(65)</span>
+          </th>
+          <th>
+            <span class="name">позвоночник</span>
+            <span class="count-newline">(547)</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="q-sub">
+          <th>
+            <span class="name">Алтайский край</span>
+            <span class="count">(8 148)</span>
+          </th>
+          <th>
+            <span class="name">другие субъекты РФ</span>
+            <span class="count">(1 991)</span>
+          </th>
+          <th>
+            <span class="name">Алтайский край</span>
+            <span class="count">(1 621)</span>
+          </th>
+          <th>
+            <span class="name">другие субъекты РФ</span>
+            <span class="count">(842)</span>
+          </th>
+          <!-- колонки-одиночки: используем td, чтобы не перебивалось правилами для th.q-sub -->
+          <td rowspan="2" class="single">
+            <span class="date">декабрь 2027</span>
+            <span class="term">(1,1 года)</span>
+          </td>
+          <td rowspan="2" class="single">
+            <span class="date">февраль 2026</span>
+            <span class="term">(3 мес.)</span>
+          </td>
+          <td rowspan="2" class="single">
+            <span class="date">май 2027</span>
+            <span class="term">(6 мес.)</span>
+          </td>
+        </tr>
+        <tr class="q-val">
+          <td>
+            <span class="date">февраль 2030</span>
+            <span class="term">(3,3 года)</span>
+          </td>
+          <td>
+            <span class="date">август 2027</span>
+            <span class="term">(9 мес.)</span>
+          </td>
+          <td>
+            <span class="date">май 2027</span>
+            <span class="term">(1,5 года)</span>
+          </td>
+          <td>
+            <span class="date">июнь 2027</span>
+            <span class="term">(7 мес.)</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
